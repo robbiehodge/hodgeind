@@ -1,3 +1,55 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
+
+# Canonical public URLs are extensionless on https://hodge-ind.com.
+# These .html files exist on disk, so each rule must be forced or Netlify
+# would keep serving the file. Targets are extensionless paths that Netlify
+# already serves from the matching .html file, so the follow-up request is
+# not redirected again. Pretty URLs post-processing is currently off on the
+# live site (both /page and /page.html return 200), so these rules do not
+# fight a Pretty URLs rewrite of /page back to /page.html.
+
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/index.html.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/home-theater-media-rooms.html"
+  to = "/home-theater-media-rooms"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/whole-home-audio-smart-automation.html"
+  to = "/whole-home-audio-smart-automation"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/custom-specialty-doors.html"
+  to = "/custom-specialty-doors"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy-policy.html"
+  to = "/privacy-policy"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/thank-you.html"
+  to = "/thank-you"
+  status = 301
+  force = true
